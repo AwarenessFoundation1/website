@@ -73,6 +73,8 @@
 		var $sidebar = $('#sidebar'),
 			$sidebar_inner = $sidebar.children('.inner');
 
+		if ($sidebar.length) {
+
 		// Inactive by default on <= large.
 			breakpoints.on('<=large', function() {
 				$sidebar.addClass('inactive');
@@ -234,9 +236,26 @@
 
 				});
 
+		}
+
 	// Menu.
 		var $menu = $('#menu'),
-			$menu_openers = $menu.children('ul').find('.opener');
+			$menu_openers = $menu.children('ul').find('.opener'),
+			$header = $('#header'),
+			$nav_toggle = $('#nav-toggle');
+
+		function closeNavigation() {
+			$header.removeClass('nav-open');
+			$nav_toggle.attr('aria-expanded', 'false');
+			$menu_openers.removeClass('active').attr('aria-expanded', 'false');
+		}
+
+		$nav_toggle.on('click', function(event) {
+			event.preventDefault();
+			var isOpen = $nav_toggle.attr('aria-expanded') == 'true';
+			$header.toggleClass('nav-open', !isOpen);
+			$nav_toggle.attr('aria-expanded', !isOpen ? 'true' : 'false');
+		});
 
 		// Openers.
 			$menu_openers.each(function() {
@@ -249,14 +268,75 @@
 						event.preventDefault();
 
 					// Toggle.
-						$menu_openers.not($this).removeClass('active');
+						$menu_openers.not($this).removeClass('active').attr('aria-expanded', 'false');
 						$this.toggleClass('active');
-
-					// Trigger resize (sidebar lock).
-						$window.triggerHandler('resize.sidebar-lock');
+						$this.attr('aria-expanded', $this.hasClass('active') ? 'true' : 'false');
 
 				});
 
 			});
+
+		$menu.on('click', 'a', function() {
+			if (window.matchMedia('(max-width: 980px)').matches)
+				closeNavigation();
+		});
+
+		$body.on('click', function(event) {
+			if (!$(event.target).closest('#header').length)
+				closeNavigation();
+		});
+
+		$window.on('keydown', function(event) {
+			if (event.key == 'Escape') {
+				closeNavigation();
+				$nav_toggle.trigger('focus');
+			}
+		});
+
+		$window.on('resize', function() {
+			if (window.matchMedia('(min-width: 981px)').matches)
+				closeNavigation();
+		});
+
+	// Reveal page sections as they enter the viewport.
+		var motionPreference = window.matchMedia
+			? window.matchMedia('(prefers-reduced-motion: reduce)')
+			: null;
+
+		if ('IntersectionObserver' in window && !(motionPreference && motionPreference.matches)) {
+			var revealTargets = [],
+				sections = document.querySelectorAll('#main > .inner > section:not(#banner)'),
+				featureCards = document.querySelectorAll('.features article'),
+				footer = document.getElementById('footer');
+
+			for (var i = 0; i < sections.length; i++) {
+				if (!sections[i].querySelector('.features'))
+					revealTargets.push(sections[i]);
+			}
+
+			for (var j = 0; j < featureCards.length; j++)
+				revealTargets.push(featureCards[j]);
+
+			if (footer)
+				revealTargets.push(footer);
+
+			var revealObserver = new IntersectionObserver(function(entries, observer) {
+				for (var k = 0; k < entries.length; k++) {
+					if (entries[k].isIntersecting) {
+						entries[k].target.classList.add('is-visible');
+						observer.unobserve(entries[k].target);
+					}
+				}
+			}, {
+				rootMargin: '0px 0px -24px 0px',
+				threshold: 0.1
+			});
+
+			for (var n = 0; n < revealTargets.length; n++) {
+				revealTargets[n].classList.add('scroll-reveal');
+				revealTargets[n].style.transitionDelay = (n % 4) * 70 + 'ms';
+				revealObserver.observe(revealTargets[n]);
+			}
+		}
 
 })(jQuery);
