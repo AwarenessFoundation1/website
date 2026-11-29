@@ -244,6 +244,35 @@ h3 {
   width: 100%;
 }
 
+.voiceover-video-frame {
+  background: #10251f;
+  border: 1px solid var(--af-border);
+  border-radius: 1em;
+  box-shadow: 0 0.9em 2em rgba(25, 61, 53, 0.12);
+  overflow: hidden;
+}
+
+.voiceover-video-frame video {
+  aspect-ratio: 16 / 9;
+  background: #10251f;
+  display: block;
+  height: auto;
+  object-fit: contain;
+  width: 100%;
+}
+
+.voiceover-video-frame video:focus-visible {
+  outline: 3px solid var(--af-accent);
+  outline-offset: -3px;
+}
+
+.voiceover-video-status {
+  color: var(--af-muted);
+  font-size: 0.82em;
+  line-height: 1.6;
+  margin: 0.85em 0 0;
+}
+
 .admissions-video-status {
   color: #e2eee8;
   font-size: 0.78em;
