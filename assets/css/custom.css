@@ -1320,3 +1320,25 @@ body {
     padding: 1em;
   }
 }
+
+#main img {
+  height: auto;
+  max-width: 100%;
+}
+
+#main .image.fit img,
+#main .image.main img {
+  display: block;
+  height: auto;
+  width: 100%;
+}
+
+@media screen and (max-width: 736px) {
+  #main .image.fit img,
+  #main .image.main img {
+    max-height: 72vh;
+    max-height: 72svh;
+    object-fit: contain;
+    object-position: center;
+  }
+}
