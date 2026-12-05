@@ -608,7 +608,7 @@ body {
   background: #f6f9f7;
   box-shadow: 0 1.5em 5em rgba(25, 61, 53, 0.08);
   margin: 0 auto;
-  max-width: 1800px;
+  max-width: none;
 }
 
 #main {
@@ -616,7 +616,7 @@ body {
 }
 
 #main > .inner {
-  max-width: 92em;
+  max-width: 110em;
   padding: 1.25em clamp(1.25em, 4vw, 4.5em) 3em;
 }
 
@@ -1471,7 +1471,7 @@ body {
 }
 
 #main > .inner {
-  max-width: 92rem;
+  max-width: 110em;
 }
 
 #header {
@@ -1541,5 +1541,17 @@ button:focus-visible {
 @media screen and (max-width: 980px) {
   #header {
     border-radius: 0 0 0.85rem 0.85rem;
+  }
+}
+
+@media screen and (min-width: 981px) {
+  #banner > .content,
+  #banner > .image {
+    flex: 1 1 0;
+    width: auto;
+  }
+
+  #banner > .image {
+    margin: 0;
   }
 }
