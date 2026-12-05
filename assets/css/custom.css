@@ -606,7 +606,7 @@ body {
 
 #wrapper {
   background: #f6f9f7;
-  box-shadow: 0 1.5em 5em rgba(25, 61, 53, 0.08);
+  box-shadow: none;
   margin: 0 auto;
   max-width: none;
 }
@@ -616,7 +616,7 @@ body {
 }
 
 #main > .inner {
-  max-width: 110em;
+  max-width: 92em;
   padding: 1.25em clamp(1.25em, 4vw, 4.5em) 3em;
 }
 
@@ -1471,7 +1471,7 @@ body {
 }
 
 #main > .inner {
-  max-width: 110em;
+  max-width: 92em;
 }
 
 #header {
@@ -1544,32 +1544,3 @@ button:focus-visible {
   }
 }
 
-@media screen and (min-width: 981px) {
-  #main > .inner {
-    max-width: none;
-    padding-left: 0;
-    padding-right: 0;
-  }
-
-  #main > .inner > section {
-    border-left: 0;
-    border-radius: 0;
-    border-right: 0;
-  }
-
-  #header {
-    border-radius: 0;
-    padding-left: clamp(1.25rem, 4vw, 4.5rem);
-    padding-right: clamp(1.25rem, 4vw, 4.5rem);
-  }
-
-  #banner > .content,
-  #banner > .image {
-    flex: 1 1 0;
-    width: auto;
-  }
-
-  #banner > .image {
-    margin: 0;
-  }
-}
