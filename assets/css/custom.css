@@ -1545,6 +1545,24 @@ button:focus-visible {
 }
 
 @media screen and (min-width: 981px) {
+  #main > .inner {
+    max-width: none;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  #main > .inner > section {
+    border-left: 0;
+    border-radius: 0;
+    border-right: 0;
+  }
+
+  #header {
+    border-radius: 0;
+    padding-left: clamp(1.25rem, 4vw, 4.5rem);
+    padding-right: clamp(1.25rem, 4vw, 4.5rem);
+  }
+
   #banner > .content,
   #banner > .image {
     flex: 1 1 0;
